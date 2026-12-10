@@ -104,6 +104,7 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
 .go:hover{background:var(--flame)}
 .note{grid-column:2/-1;font-size:14px;color:#c9baa9}
 .empty{padding:28px 0;color:#d9cdbf}
+.minb{color:var(--flame);font-weight:600}
 .unrated{margin-top:18px;font-size:14px;color:#c9baa9}
 @media(max-width:760px){.row{grid-template-columns:2em minmax(0,1fr)}.bar,.end,.note{grid-column:2}.end{justify-content:space-between}}
 </style>
@@ -120,8 +121,8 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
       <label class="ctl" for="pack">Buy as
         <select id="pack">
           <option value="any">Any pack</option>
-          <option value="single">Single bags</option>
-          <option value="bulk">Bulk and pallets</option>
+          <option value="single">Single bags, no minimum order</option>
+          <option value="bulk">Bulk buys and minimum orders</option>
         </select>
       </label>
     </div>
@@ -245,7 +246,7 @@ const st={t:'all',pack:'any'};
 try{const s=JSON.parse(localStorage.getItem('fms-filters')||'{}');if(s.t)st.t=s.t;if(s.pack)st.pack=s.pack}catch(e){}
 const rowsEl=document.getElementById('rows'),unEl=document.getElementById('unrated');
 function render(){
-  const list=D.filter(r=>(st.t==='all'||r.t===st.t)&&(st.pack==='any'||(st.pack==='bulk')===!!r.bulk));
+  const list=D.filter(r=>(st.t==='all'||r.t===st.t)&&(st.pack==='any'||(st.pack==='bulk')===!!(r.bulk||r.min)));
   const rated=list.filter(r=>r.pk!=null).sort((a,b)=>a.pk-b.pk);
   const max=Math.max(...rated.map(r=>r.pk),1);
   rowsEl.innerHTML=rated.length?rated.map((r,i)=>`<li class="row${i===0?' top':''}">
@@ -253,7 +254,7 @@ function render(){
     <div class="who"><b>${esc(r.s)}</b><span>${esc(r.p)}</span></div>
     <div class="bar" role="img" aria-label="${r.pk.toFixed(1)} pence per kWh"><i style="width:${Math.max(r.pk/max*100,14).toFixed(1)}%"></i><em>${r.pk.toFixed(1)}p</em></div>
     <div class="end"><div class="price"><b>${gbp(r.pr)}</b><span>${gbp(r.per)} per ${UNIT[r.t]}</span></div><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">View deal</a></div>
-    <div class="note">${esc(r.dl)}${r.n?' · '+esc(r.n):''}</div>
+    <div class="note">${r.min&&!r.bulk?'<b class="minb">'+gbp(r.min)+' minimum order for delivery</b> · ':''}${esc(r.dl)}${r.n?' · '+esc(r.n):''}</div>
   </li>`).join(''):'<li class="empty">Nothing matches these filters this week. Try "Any pack" or another fuel type.</li>';
   const un=list.filter(r=>r.pk==null);
   unEl.textContent=un.length?'Not ranked: '+un.map(r=>r.s+' '+r.p.toLowerCase()+' ('+gbp(r.pr)+', volume not stated by the retailer)').join('; ')+'.':'';
