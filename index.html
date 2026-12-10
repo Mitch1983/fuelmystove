@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel My Stove</title>
+<meta name="claude:search" content="A UK price comparison website for log burner and multi-fuel stove fuel. Visitors compare kiln-dried logs, heat logs and smokeless coal by estimated cost per kWh, filter by fuel type, bag size and stock, and click through to retailers. Dark soot-and-ember design with a league table of horizontal bars, plus guides to Ready to Burn and smoke control areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool, warm and plain-spoken, trustworthy like a good coal merchant
+   IDEA the coal merchant's painted price board: fuels ranked by heat per penny
+   PICTURE the league table itself, each fuel a glowing ember bar sized by pence per kWh
+   COLOUR soot ground, ash-white panels, ember orange accent, flame yellow for "best"
+   TYPE Barlow Condensed (signwriting) + Barlow
+   LAYOUT dark band: title, finding, three best-buy figures, then the bar board full width; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#120e0b);--ink:light-dark(#1b1511,#f3ece4);--soft:light-dark(#6b5f55,#b3a698);--panel:light-dark(#ffffff,#1d1713);--line:light-dark(#e4ddd3,#33291f);--soot:#17110d;--ash:#f3ece4;--ember:#ff5a1f;--emberd:light-dark(#c63d0a,#ff7a45);--flame:#ffc23d;--ok:light-dark(#1f7a3d,#6fd08f);--no:light-dark(#a3271b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--emberd)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--soot);color:var(--ash);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid #2c221a}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ash);text-decoration:none;font:700 24px/1 "Barlow Condensed",sans-serif}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:#d9cdbf;text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+.nav nav a:hover{color:var(--flame)}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Fuel My Stove home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="19" rx="2" fill="#3a2d23"/><rect x="5" y="9" width="22" height="3" fill="#4d3c2f"/><rect x="13" y="2" width="6" height="8" fill="#3a2d23"/><rect x="9" y="15" width="14" height="10" rx="1.5" fill="#0c0806"/><path d="M16 24c-3.2 0-4.6-2.2-4.6-4 0-2.4 2.2-3.4 2.6-6 1.4 1 1.8 2.4 1.6 3.4 1-.6 1.6-1.8 1.6-3 2 1.4 3.4 3.4 3.4 5.6 0 2-1.4 4-4.6 4z" fill="#ff5a1f"/><path d="M16 24c-1.4 0-2.2-1-2.2-2 0-1.2 1.1-1.8 1.4-3 .8.6 1.2 1.5 1 2.2.6-.3 1-.9 1-1.6 1 .8 1.6 1.6 1.6 2.6 0 1-.8 1.8-2.8 1.8z" fill="#ffc23d"/></svg>
+      Fuel My Stove
+    </a>
+    <nav aria-label="Main">
+      <a href="#prices">Prices</a>
+      <a href="#how">How we compare</a>
+      <a href="#guides">Fuel guides</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--soot);color:var(--ash)}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16em}
+.hero .lede{color:#d9cdbf;font-size:17px;max-width:60ch;margin:14px 0 0}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin-top:28px}
+.best a{display:block;background:#241b15;border:1px solid #3a2d23;border-radius:10px;padding:16px 18px;color:var(--ash);text-decoration:none}
+.best a:hover{border-color:var(--ember)}
+.best .k{font-size:14px;color:#c9baa9}
+.best .v{font:700 clamp(36px,5vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--flame);margin:6px 0 4px;white-space:nowrap}
+.best .v small{font-size:.45em;color:#c9baa9;font-weight:600;margin-left:4px}
+.best .d{font-size:14px;color:#e8ddd0}
+.stamp{font-size:14px;color:#a8998a;margin-top:16px}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <h1 id="headline">The cheapest heat for your log burner or multi-fuel stove</h1>
+    <p class="lede">We compare kiln-dried logs, heat logs and smokeless fuel from the UK's big online suppliers on one fair measure: what each costs per kilowatt-hour of heat, delivery included where the retailer includes it.</p>
+    <div class="best" id="best"></div>
+    <p class="stamp" id="stamp"></p>
+  </div>
+</section>
+
+<style>
+.board{background:var(--soot);color:var(--ash);padding-top:0}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.tog{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #4a3a2d;background:transparent;color:#e8ddd0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#1b0c04}
+.seg button:focus-visible,.tog:focus-visible,select:focus-visible,.go:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.tog{display:inline-flex;align-items:center;gap:8px}
+.tog input{width:18px;height:18px;accent-color:var(--ember)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:15px;color:#d9cdbf}
+select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #4a3a2d;background:#241b15;color:var(--ash)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid #33291f}
+.row{display:grid;grid-template-columns:2.2em minmax(0,15em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #33291f}
+.rank{font:700 22px "Barlow Condensed",sans-serif;color:#8d7d6d;text-align:right}
+.who b{display:block;font-weight:600;font-size:16px;color:var(--ash)}
+.who span{font-size:14px;color:#c9baa9}
+.bar{position:relative;height:30px;background:#241b15;border-radius:4px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b8320a,var(--ember));border-radius:4px;transform-origin:left;animation:grow .7s ease-out both}
+.row.top .bar i{background:linear-gradient(90deg,var(--ember),var(--flame))}
+.row.out .bar i{background:#4a3a2d}
+.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 18px "Barlow Condensed",sans-serif;font-style:normal;color:#fff;white-space:nowrap;paint-order:stroke;text-shadow:0 1px 2px #000a}
+@keyframes grow{from{transform:scaleX(0)}}
+.end{display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.price{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:15px}
+.price b{display:block;font-size:17px}
+.price span{color:#c9baa9;font-size:13px}
+.badge{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-in{background:#1f3a26;color:#8fe0a8}.b-out{background:#3d1c17;color:#ffab9e}.b-unk{background:#2e251d;color:#d9cdbf}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--ash);color:var(--soot);font-weight:600;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--flame)}
+.note{grid-column:2/-1;font-size:14px;color:#c9baa9}
+.empty{padding:28px 0;color:#d9cdbf}
+.unrated{margin-top:18px;font-size:14px;color:#c9baa9}
+@media(max-width:760px){.row{grid-template-columns:2em minmax(0,1fr)}.bar,.end,.note{grid-column:2}.end{justify-content:space-between}}
+</style>
+<section class="board band" id="prices" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph" style="font-size:clamp(28px,3.4vw,36px);margin-bottom:14px">This week's league table: pence per kWh</h2>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Fuel type" id="seg">
+        <button type="button" data-t="all" aria-pressed="true">All fuels</button>
+        <button type="button" data-t="logs" aria-pressed="false">Kiln-dried logs</button>
+        <button type="button" data-t="heat" aria-pressed="false">Heat logs</button>
+        <button type="button" data-t="smokeless" aria-pressed="false">Smokeless coal</button>
+      </div>
+      <label class="ctl" for="pack">Buy as
+        <select id="pack">
+          <option value="any">Any pack</option>
+          <option value="single">Single bags</option>
+          <option value="bulk">Bulk and pallets</option>
+        </select>
+      </label>
+      <label class="tog" for="stock"><input type="checkbox" id="stock"> In stock only</label>
+    </div>
+    <ol class="rows" id="rows"><li class="empty">Loading this week's prices…</li></ol>
+    <p class="unrated" id="unrated"></p>
+  </div>
+</section>
+
+<style>
+.how{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:28px}
+.how h2,.guides h2,.faq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.how h3,.guides h3{font-size:24px;margin-bottom:6px}
+.how p,.guides p{margin:0 0 10px;max-width:68ch}
+.sum{font:600 17px Barlow,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.sum b{color:var(--emberd)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:14px;color:var(--soft)}
+</style>
+<section class="how band" id="how">
+  <div class="wrap">
+    <h2>How we compare: heat per penny, not price per bag</h2>
+    <div class="cols">
+      <div>
+        <h3>Why pence per kWh</h3>
+        <p>Bags, crates and pallets come in every size, and a kilo of smokeless coal holds nearly twice the heat of a kilo of logs. Pence per kilowatt-hour puts them all on one scale, the same unit your gas and electricity bills use.</p>
+        <div class="sum">Price ÷ amount in the pack ÷ heat per unit = <b>pence per kWh</b></div>
+        <p>Where a retailer includes delivery in the price, so do we. Where delivery is extra, the row says so.</p>
+      </div>
+      <div>
+        <h3>The heat figures we use</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Fuel</th><th class="n">Heat</th><th>Basis</th></tr></thead>
+            <tbody>
+              <tr><td>Kiln-dried logs</td><td class="n">1,050 kWh per loose m³</td><td>About 250 kg per loose m³ at about 4.2 kWh per kg</td></tr>
+              <tr><td>Heat logs and briquettes</td><td class="n">4.8 kWh per kg</td><td>Compressed wood at about 10% moisture</td></tr>
+              <tr><td>Smokeless coal</td><td class="n">8 kWh per kg</td><td>Typical manufactured smokeless fuel</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:10px">These are typical figures for comparison, not lab results for each brand. Your stove's efficiency, and how you run it, changes what you actually get.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.guides .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.guides ul{margin:6px 0 0;padding-left:1.2em}
+.guides li{margin-bottom:6px}
+</style>
+<section class="guides band" id="guides">
+  <div class="wrap">
+    <h2>Fuel guides</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Ready to Burn: what the label means</h3>
+        <p>In England, wood sold in amounts under 2 cubic metres must be certified Ready to Burn, which means 20% moisture or less. Look for the logo and a certificate number such as WS370/00003 on the bag or listing.</p>
+        <p>Bigger loads of 2 m³ or more don't need the label, but must come with advice on drying and checking them before you burn.</p>
+      </div>
+      <div class="card">
+        <h3>Smoke control areas</h3>
+        <p>Many towns and cities are smoke control areas. There you can only burn authorised smokeless fuels, or wood on a Defra-exempt stove.</p>
+        <p>Your council's website shows whether your street is covered. If in doubt, choose a fuel marked as suitable for smoke control areas.</p>
+      </div>
+      <div class="card">
+        <h3>Which fuel for which stove</h3>
+        <ul>
+          <li><b>Wood burner:</b> logs, heat logs and wood briquettes only. Coal needs a grate that lets air in from below.</li>
+          <li><b>Multi-fuel stove:</b> any of the three. Many people mix a base of smokeless fuel with logs on top.</li>
+          <li>Always check your stove's manual for approved fuels.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--panel)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0;max-width:820px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:12px 0;min-height:44px}
+.faq details p{margin:0 0 14px;max-width:68ch}
+</style>
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>How often are prices updated?</summary><p>Every week. Each row shows the date we last checked it. Prices and stock can change between checks, so always confirm on the retailer's site before you order.</p></details>
+    <details><summary>Why is smokeless coal so much cheaper per kWh?</summary><p>It packs far more heat into each kilo than wood. But it only suits multi-fuel stoves and open fires, and burning it releases more carbon than wood. Logs remain the only option for a wood-only stove.</p></details>
+    <details><summary>When is the cheapest time to buy logs?</summary><p>Spring and summer, when demand is low and suppliers clear stock. Buying in bulk, a crate or a large bag, usually costs much less per kWh than single nets.</p></details>
+    <details><summary>Why are some rows marked "not like-for-like"?</summary><p>A few suppliers sell logs in boxes or quote volumes in a different way from loose bulk bags. We show them, but flag them so you can compare with care.</p></details>
+    <details><summary>Do you sell fuel?</summary><p>No. We compare prices and link you to the retailer. You order and pay on their site.</p></details>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--soot);color:#c9baa9;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:20px}
+.foot b{color:var(--ash);font:700 20px "Barlow Condensed",sans-serif;display:block;margin-bottom:6px}
+.foot a{color:#e8ddd0}
+</style>
+<footer class="foot band">
+  <div class="wrap">
+    <div><b>Fuel My Stove</b>An independent UK price comparison for log burner and multi-fuel stove fuel. fuelmystove.co.uk</div>
+    <div><b>About these prices</b>Prices, stock and delivery terms are taken from retailers' own websites on the date shown. Heat figures are typical estimates. Always check the retailer's site before ordering.</div>
+    <div><b>Jump to</b><a href="#prices">Prices</a> · <a href="#how">How we compare</a> · <a href="#guides">Fuel guides</a> · <a href="#faq">FAQ</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const KWH={logs:1050,heat:4.8,smokeless:8};
+const NAME={logs:'Kiln-dried logs',heat:'Heat logs',smokeless:'Smokeless coal'};
+const UNIT={logs:'loose m³',heat:'kg',smokeless:'kg'};
+let CHECKED='',D=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=v=>'£'+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const st={t:'all',pack:'any',stock:false};
+try{const s=JSON.parse(localStorage.getItem('fms-filters')||'{}');Object.assign(st,s)}catch(e){}
+const rowsEl=document.getElementById('rows'),unEl=document.getElementById('unrated');
+const badge=s=>s==='in'?'<span class="badge b-in">In stock</span>':s==='out'?'<span class="badge b-out">Sold out</span>':'<span class="badge b-unk">Check stock</span>';
+function render(){
+  const list=D.filter(r=>(st.t==='all'||r.t===st.t)&&(st.pack==='any'||(st.pack==='bulk')===!!r.bulk)&&(!st.stock||r.st==='in'));
+  const rated=list.filter(r=>r.pk!=null).sort((a,b)=>a.pk-b.pk);
+  const max=Math.max(...rated.map(r=>r.pk),1);
+  rowsEl.innerHTML=rated.length?rated.map((r,i)=>`<li class="row${i===0?' top':''}${r.st==='out'?' out':''}">
+    <div class="rank">${i+1}</div>
+    <div class="who"><b>${esc(r.s)}</b><span>${esc(r.p)}</span></div>
+    <div class="bar" role="img" aria-label="${r.pk.toFixed(1)} pence per kWh"><i style="width:${Math.max(r.pk/max*100,14).toFixed(1)}%"></i><em>${r.pk.toFixed(1)}p</em></div>
+    <div class="end"><div class="price"><b>${gbp(r.pr)}</b><span>${gbp(r.per)} per ${UNIT[r.t]}</span></div>${badge(r.st)}<a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">View deal</a></div>
+    <div class="note">${esc(r.dl)}${r.n?' · '+esc(r.n):''}</div>
+  </li>`).join(''):'<li class="empty">Nothing matches these filters this week. Try "Any pack" or untick "In stock only".</li>';
+  const un=list.filter(r=>r.pk==null);
+  unEl.textContent=un.length?'Not ranked: '+un.map(r=>r.s+' '+r.p.toLowerCase()+' ('+gbp(r.pr)+', volume not stated by the retailer)').join('; ')+'.':'';
+  for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-pressed',String(b.dataset.t===st.t));
+  document.getElementById('pack').value=st.pack;document.getElementById('stock').checked=st.stock;
+  try{localStorage.setItem('fms-filters',JSON.stringify(st))}catch(e){}
+}
+function best(){
+  const el=document.getElementById('best');
+  el.innerHTML=['smokeless','heat','logs'].map(t=>{
+    const r=D.filter(x=>x.t===t&&x.st==='in'&&x.pk!=null).sort((a,b)=>a.pk-b.pk)[0];
+    return r?`<a href="#prices" data-t="${t}"><div class="k">Cheapest ${NAME[t].toLowerCase()} in stock</div><div class="v">${r.pk.toFixed(1)}p<small>per kWh</small></div><div class="d">${esc(r.s)}, ${esc(r.p)}</div></a>`:'';
+  }).join('');
+  for(const a of el.querySelectorAll('a'))a.addEventListener('click',()=>{st.t=a.dataset.t;st.stock=true;render()});
+  const all=D.filter(x=>x.st==='in'&&x.pk!=null).sort((a,b)=>a.pk-b.pk)[0];
+  if(all)document.getElementById('headline').textContent=`Cheapest stove heat this week: ${NAME[all.t].toLowerCase()} at ${all.pk.toFixed(1)}p per kWh`;
+  const [y,m,d]=CHECKED.split('-').map(Number);
+  document.getElementById('stamp').textContent='Prices checked '+new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' across '+new Set(D.map(r=>r.s)).size+' retailers and '+D.length+' products.';
+}
+for(const b of document.querySelectorAll('#seg button'))b.addEventListener('click',()=>{st.t=b.dataset.t;render()});
+document.getElementById('pack').addEventListener('change',e=>{st.pack=e.target.value;render()});
+document.getElementById('stock').addEventListener('change',e=>{st.stock=e.target.checked;render()});
+fetch('prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  CHECKED=j.checked;D=j.products;
+  for(const r of D){r.pk=r.q?r.pr/r.q/KWH[r.t]*100:null;r.per=r.q?r.pr/r.q:null}
+  best();render();
+}).catch(()=>{rowsEl.innerHTML='<li class="empty">Prices could not load just now. Please refresh the page.</li>'});
+}
+</script>
+</body>
+</html>
