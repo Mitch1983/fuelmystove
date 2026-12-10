@@ -1,0 +1,15 @@
+{
+ "period": "1 January to 31 March 2027",
+ "source": "Ofgem energy price cap, Great Britain average, Direct Debit",
+ "sourceUrl": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027",
+ "gas": 10.96,
+ "elec": 32.69,
+ "gasStanding": 29.65,
+ "elecStanding": 54.77,
+ "typicalGasKwh": 9500,
+ "eff": {
+  "stove": 0.75,
+  "boiler": 0.9,
+  "heatPumpCop": 3
+ }
+}

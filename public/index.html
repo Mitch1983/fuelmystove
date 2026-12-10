@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fuel My Stove</title>
+<title>Fuel My Stove: cheapest log burner and stove fuel prices UK</title>
 <meta name="claude:search" content="A UK price comparison website for log burner and multi-fuel stove fuel. Visitors compare kiln-dried logs, heat logs and smokeless coal by estimated cost per kWh, filter by fuel type and bag size, and click through to retailers. Clean white design with green controls and a league table of horizontal bars, plus guides to Ready to Burn and smoke control areas.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Compare the cheapest kiln-dried logs, heat logs and smokeless coal in the UK by cost per kWh of heat, and see how a log burner compares with gas and electric heating. Prices updated weekly.">
+<link rel="canonical" href="https://fuelmystove.co.uk/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,8 +47,8 @@ a{color:var(--green)}
     </a>
     <nav aria-label="Main">
       <a href="#prices">Prices</a>
-      <a href="#how">How we compare</a>
-      <a href="#guides">Fuel guides</a>
+      <a href="/log-burner-vs-central-heating/">Stove vs gas</a>
+      <a href="/guides/">Guides</a>
       <a href="#faq">FAQ</a>
     </nav>
   </div>
@@ -132,6 +134,36 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
 </section>
 
 <style>
+.vs{background:#fff;padding-top:8px}
+.vs h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.vs .lede2{color:var(--soft);max-width:68ch;margin:0 0 12px}
+.hbars{list-style:none;margin:12px 0 8px;padding:0}
+.hbars li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:6px 18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hb-l b{display:block;font-weight:600}
+.hb-l span{font-size:14px;color:var(--soft)}
+.hb-bar{position:relative;height:30px;background:var(--track);border-radius:4px;overflow:hidden}
+.hb-bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.is-stove .hb-bar i{background:linear-gradient(90deg,#d8461a,var(--ember))}
+.is-home .hb-bar i{background:#8b8f94}
+.hb-bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 18px "Barlow Condensed",sans-serif;font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 1px 2px #0008}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.vs .more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--green);color:var(--green);font-weight:600;text-decoration:none;margin-top:8px}
+.vs .more:hover{background:var(--greent)}
+@media(max-width:600px){.hbars li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="vs band" id="vs" aria-labelledby="vsh">
+  <div class="wrap">
+    <h2 id="vsh">Stove fuel vs gas and electric heating</h2>
+    <p class="lede2">The cost of each kWh of heat that reaches your room, using this week's cheapest stove fuels in a modern stove (about 75% efficient) and the Ofgem price cap for gas and electricity.</p>
+    <div class="legend"><span><i style="background:#f2541b"></i>Stove fuels</span><span><i style="background:#8b8f94"></i>Home energy</span></div>
+    <div id="vsbars"><p class="lede2">Loading…</p></div>
+    <p class="lede2" id="vsnote" style="font-size:14px"></p>
+    <a class="more" href="/log-burner-vs-central-heating/">Is a log burner cheaper than central heating?</a>
+  </div>
+</section>
+
+<style>
 .how{background:var(--panel)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:28px}
 .how h2,.guides h2,.faq h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
@@ -200,6 +232,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         </ul>
       </div>
     </div>
+    <p style="margin-top:20px"><b>More guides:</b> <a href="/cheapest-smokeless-coal/">cheapest smokeless coal</a> · <a href="/cheapest-kiln-dried-logs/">cheapest kiln-dried logs</a> · <a href="/heat-logs-vs-kiln-dried-logs/">heat logs vs logs</a> · <a href="/ready-to-burn/">Ready to Burn explained</a> · <a href="/smoke-control-areas/">smoke control areas</a> · <a href="/guides/">all guides</a></p>
   </div>
 </section>
 
@@ -230,10 +263,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="wrap">
     <div><b>Fuel My Stove</b>An independent UK price comparison for log burner and multi-fuel stove fuel. fuelmystove.co.uk</div>
     <div><b>About these prices</b>Prices and delivery terms are taken from retailers' own websites on the date shown. Heat figures are typical estimates. Always check the retailer's site before ordering.</div>
-    <div><b>Jump to</b><a href="#prices">Prices</a> · <a href="#how">How we compare</a> · <a href="#guides">Fuel guides</a> · <a href="#faq">FAQ</a></div>
+    <div><b>Guides</b><a href="/log-burner-vs-central-heating/">Log burner vs gas central heating</a><br><a href="/cheapest-smokeless-coal/">Cheapest smokeless coal</a><br><a href="/cheapest-kiln-dried-logs/">Cheapest kiln-dried logs</a><br><a href="/heat-logs-vs-kiln-dried-logs/">Heat logs vs kiln-dried logs</a><br><a href="/ready-to-burn/">Ready to Burn explained</a><br><a href="/smoke-control-areas/">Smoke control areas</a></div>
   </div>
 </footer>
 
+<script src="/fms.js"></script>
 <script>
 {
 const KWH={logs:1050,heat:4.8,smokeless:8};
@@ -276,10 +310,14 @@ function best(){
 }
 for(const b of document.querySelectorAll('#seg button'))b.addEventListener('click',()=>{st.t=b.dataset.t;render()});
 document.getElementById('pack').addEventListener('change',e=>{st.pack=e.target.value;render()});
-fetch('prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+fetch('/prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
   CHECKED=j.checked;D=j.products;
   for(const r of D){r.pk=r.q?r.pr/r.q/KWH[r.t]*100:null;r.per=r.q?r.pr/r.q:null}
   best();render();
+  fetch('/energy.json',{cache:'no-cache'}).then(r=>r.json()).then(en=>{
+    document.getElementById('vsbars').innerHTML=FMS.heatBars(FMS.heatRows(D,en));
+    document.getElementById('vsnote').textContent='Gas and electricity: '+en.source+', '+en.period+'. Standing charges not included. A stove heats one room; see the full guide for the caveats.';
+  }).catch(()=>{document.getElementById('vsbars').innerHTML='<p class="lede2">The comparison could not load just now.</p>'});
 }).catch(()=>{rowsEl.innerHTML='<li class="empty">Prices could not load just now. Please refresh the page.</li>'});
 }
 </script>
