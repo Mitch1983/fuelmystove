@@ -1,5 +1,6 @@
 /* Fuel My Stove guide pages. Same look as the homepage: white, black text, bottle green, ember bars. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#555555;--panel:#f5f5f3;--line:#e2e2e0;--green:#1d6b45;--greend:#14502f;--greent:#e8f2ec;--ember:#f2541b;--emberd:#b8460b;--amber:#f7a21b;--track:#f1efec}
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#555555;--panel:#f5f5f3;--line:#e2e2e0;--green:#1d6b45;--greend:#14502f;--greent:#e8f2ec;--ember:#f2541b;--emberd:#b8460b;--amber:#f7a21b;--track:#f1efec;--ctl:#c9c9c6;--btn:#1d6b45;--btnh:#14502f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121413;--ink:#ecefed;--soft:#a6ada9;--panel:#1a1d1b;--line:#2d322f;--green:#5cc493;--greend:#8fdcb5;--greent:#16271e;--emberd:#ff8f5a;--track:#262a28;--ctl:#3b413d;--btn:#23855a;--btnh:#1c6d49}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -10,13 +11,21 @@ img{max-width:100%}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.nav{background:#fff;padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.nav{background:var(--bg);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 24px/1 "Barlow Condensed",sans-serif}
 .logo svg{width:30px;height:30px}
 .nav nav{display:flex;gap:18px;flex-wrap:wrap}
 .nav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
 .nav nav a:hover{color:var(--green)}
+.themetog{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.themetog:hover{border-color:var(--green)}
+.themetog:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.themetog svg{width:20px;height:20px}
+.themetog .sun{display:none}
+:root[data-theme=dark] .themetog .sun{display:block}
+:root[data-theme=dark] .themetog .moon{display:none}
+.navr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 
 .crumbs{font-size:14px;color:var(--soft);margin-bottom:12px}
 .crumbs a{color:var(--soft)}
@@ -36,7 +45,7 @@ img{max-width:100%}
 .body aside ul{list-style:none;margin:0;padding:0}
 .body aside li{border-top:1px solid var(--line)}
 .body aside li a{display:block;padding:10px 0;text-decoration:none;font-weight:500}
-.body aside .cta{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;text-decoration:none}
+.body aside .cta{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 16px;border-radius:8px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
 @media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.body aside{position:static}}
 
 .muted{color:var(--soft);font-size:14px}
@@ -47,8 +56,8 @@ th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vert
 th{font-weight:600;background:var(--panel)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pk{color:var(--green);font-size:17px}
-.go{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
-.go:hover{background:var(--greend)}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:var(--btn);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--btnh)}
 .go:focus-visible,.cta:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
 .hbars{list-style:none;margin:12px 0 8px;padding:0}

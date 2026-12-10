@@ -34,7 +34,23 @@
     const list=D.filter(filter).filter(r=>r.pk!=null).sort((a,b)=>a.pk-b.pk).slice(0,limit||99);
     if(!list.length)return '<p class="muted">No prices to show right now.</p>';
     return '<div class="scroll"><table class="pt"><thead><tr><th>Retailer and product</th><th class="n">Price</th><th class="n">Per unit</th><th class="n">p per kWh</th><th></th></tr></thead><tbody>'+
-      list.map(r=>`<tr><td><b>${esc(r.s)}</b><br><span class="muted">${esc(r.p)}</span>${r.min&&!r.bulk?'<br><span class="minb">'+gbp(r.min)+' minimum order for delivery</span>':''}</td><td class="n">${gbp(r.pr)}</td><td class="n">${gbp(r.per)}<br><span class="muted">per ${UNIT[r.t]}</span></td><td class="n"><b class="pk">${p1(r.pk)}</b></td><td><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">View deal</a></td></tr>`).join('')+'</tbody></table></div>';
+      list.map(r=>`<tr><td><b>${esc(r.s)}</b><br><span class="muted">${esc(r.p)}</span>${r.min&&!r.bulk?'<br><span class="minb">£'+r.min+' minimum order for delivery</span>':''}</td><td class="n">${gbp(r.pr)}</td><td class="n">${gbp(r.per)}<br><span class="muted">per ${UNIT[r.t]}</span></td><td class="n"><b class="pk">${p1(r.pk)}</b></td><td><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">View deal</a></td></tr>`).join('')+'</tbody></table></div>';
   }
   window.FMS={load,cheapest,heatRows,heatBars,priceTable,dateText,gbp,p1,esc,NAME,KWH};
+})();
+/* Light / dark mode switch. The choice is remembered in this browser. */
+(function(){
+  const root=document.documentElement;
+  function sync(b){const dark=root.dataset.theme==='dark';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=dark?'Light mode':'Dark mode'}
+  function init(){
+    const b=document.getElementById('themetog');if(!b)return;
+    sync(b);
+    b.addEventListener('click',()=>{
+      const dark=root.dataset.theme!=='dark';
+      if(dark)root.dataset.theme='dark';else delete root.dataset.theme;
+      try{localStorage.setItem('fms-theme',dark?'dark':'light')}catch(e){}
+      sync(b);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

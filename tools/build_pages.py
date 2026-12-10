@@ -21,7 +21,7 @@ PAGES = []  # filled below; each: slug, title, h1, desc, lede, answer(bool), bod
 def nav():
     return f'''<header class="nav"><div class="wrap">
   <a class="logo" href="/" aria-label="Fuel My Stove home">{LOGO}Fuel My Stove</a>
-  <nav aria-label="Main"><a href="/#prices">Prices</a><a href="/log-burner-vs-central-heating/">Stove vs gas</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a></nav>
+  <div class="navr"><nav aria-label="Main"><a href="/#prices">Prices</a><a href="/log-burner-vs-central-heating/">Stove vs gas</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a></nav><button type="button" class="themetog" id="themetog" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div>
 </div></header>'''
 
 def aside(current):
@@ -62,6 +62,7 @@ def page(p):
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{{if(localStorage.getItem('fms-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p["title"])}</title>
 <meta name="description" content="{html.escape(p["desc"])}">

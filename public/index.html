@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('fms-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuel My Stove: cheapest log burner and stove fuel prices UK</title>
 <meta name="claude:search" content="A UK price comparison website for log burner and multi-fuel stove fuel. Visitors compare kiln-dried logs, heat logs and smokeless coal by estimated cost per kWh, filter by fuel type and bag size, and click through to retailers. Clean white design with green controls and a league table of horizontal bars, plus guides to Ready to Burn and smoke control areas.">
@@ -17,7 +18,8 @@
    COLOUR white ground, black text, bottle green for controls and links, ember orange for the heat bars
    TYPE Barlow Condensed (signwriting) + Barlow
    LAYOUT white header, title, finding, three best-buy figures, then the bar board full width; phone stacks */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#555555;--panel:#f5f5f3;--line:#e2e2e0;--green:#1d6b45;--greend:#14502f;--greent:#e8f2ec;--ember:#f2541b;--emberd:#b8460b;--amber:#f7a21b;--track:#f1efec}
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#555555;--panel:#f5f5f3;--line:#e2e2e0;--green:#1d6b45;--greend:#14502f;--greent:#e8f2ec;--ember:#f2541b;--emberd:#b8460b;--amber:#f7a21b;--track:#f1efec;--ctl:#c9c9c6;--btn:#1d6b45;--btnh:#14502f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121413;--ink:#ecefed;--soft:#a6ada9;--panel:#1a1d1b;--line:#2d322f;--green:#5cc493;--greend:#8fdcb5;--greent:#16271e;--emberd:#ff8f5a;--track:#262a28;--ctl:#3b413d;--btn:#23855a;--btnh:#1c6d49}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -31,13 +33,21 @@ a{color:var(--green)}
 <body>
 
 <style>
-.nav{background:#fff;color:var(--ink);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.nav{background:var(--bg);color:var(--ink);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 24px/1 "Barlow Condensed",sans-serif}
 .logo svg{width:30px;height:30px}
 .nav nav{display:flex;gap:18px;flex-wrap:wrap}
 .nav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
 .nav nav a:hover{color:var(--green)}
+.themetog{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.themetog:hover{border-color:var(--green)}
+.themetog:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.themetog svg{width:20px;height:20px}
+.themetog .sun{display:none}
+:root[data-theme=dark] .themetog .sun{display:block}
+:root[data-theme=dark] .themetog .moon{display:none}
+.navr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 </style>
 <header class="nav">
   <div class="wrap">
@@ -45,21 +55,22 @@ a{color:var(--green)}
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="19" rx="2" fill="#3a2d23"/><rect x="5" y="9" width="22" height="3" fill="#4d3c2f"/><rect x="13" y="2" width="6" height="8" fill="#3a2d23"/><rect x="9" y="15" width="14" height="10" rx="1.5" fill="#0c0806"/><path d="M16 24c-3.2 0-4.6-2.2-4.6-4 0-2.4 2.2-3.4 2.6-6 1.4 1 1.8 2.4 1.6 3.4 1-.6 1.6-1.8 1.6-3 2 1.4 3.4 3.4 3.4 5.6 0 2-1.4 4-4.6 4z" fill="#ff5a1f"/><path d="M16 24c-1.4 0-2.2-1-2.2-2 0-1.2 1.1-1.8 1.4-3 .8.6 1.2 1.5 1 2.2.6-.3 1-.9 1-1.6 1 .8 1.6 1.6 1.6 2.6 0 1-.8 1.8-2.8 1.8z" fill="#ffc23d"/></svg>
       Fuel My Stove
     </a>
-    <nav aria-label="Main">
+    <div class="navr"><nav aria-label="Main">
       <a href="#prices">Prices</a>
       <a href="/log-burner-vs-central-heating/">Stove vs gas</a>
       <a href="/guides/">Guides</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <button type="button" class="themetog" id="themetog" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div>
   </div>
 </header>
 
 <style>
-.hero{background:#fff;color:var(--ink)}
+.hero{background:var(--bg);color:var(--ink)}
 .hero h1{font-size:clamp(34px,5vw,52px);max-width:16em}
 .hero .lede{color:var(--soft);font-size:17px;max-width:60ch;margin:14px 0 0}
 .best{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin-top:28px}
-.best a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.best a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink);text-decoration:none}
 .best a:hover{border-color:var(--green)}
 .best .k{font-size:14px;color:var(--soft)}
 .best .v{font:700 clamp(36px,5vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--green);margin:6px 0 4px;white-space:nowrap}
@@ -77,20 +88,20 @@ a{color:var(--green)}
 </section>
 
 <style>
-.board{background:#fff;color:var(--ink);padding-top:0}
+.board{background:var(--bg);color:var(--ink);padding-top:0}
 .controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.tog{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #c9c9c6;background:#fff;color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button,.tog{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ctl);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
 .seg button:hover{border-color:var(--green)}
 .seg button:focus-visible,.tog:focus-visible,select:focus-visible,.go:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .tog{display:inline-flex;align-items:center;gap:8px}
 .tog input{width:18px;height:18px;accent-color:var(--green)}
 .ctl{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
-select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #c9c9c6;background:#fff;color:var(--ink)}
+select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--ctl);background:var(--bg);color:var(--ink)}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:2.2em minmax(0,15em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.rank{font:700 22px "Barlow Condensed",sans-serif;color:#8a8a86;text-align:right}
+.rank{font:700 22px "Barlow Condensed",sans-serif;color:var(--soft);text-align:right}
 .who b{display:block;font-weight:600;font-size:16px;color:var(--ink)}
 .who span{font-size:14px;color:var(--soft)}
 .bar{position:relative;height:30px;background:var(--track);border-radius:4px;overflow:hidden}
@@ -102,8 +113,8 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
 .price{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:15px}
 .price b{display:block;font-size:17px}
 .price span{color:var(--soft);font-size:13px}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.go:hover{background:var(--greend)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--btnh)}
 .note{grid-column:2/-1;font-size:14px;color:var(--soft)}
 .empty{padding:28px 0;color:var(--soft)}
 .minb{color:var(--emberd);font-weight:600}
@@ -134,7 +145,7 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
 </section>
 
 <style>
-.vs{background:#fff;padding-top:8px}
+.vs{background:var(--bg);padding-top:8px}
 .vs h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
 .vs .lede2{color:var(--soft);max-width:68ch;margin:0 0 12px}
 .hbars{list-style:none;margin:12px 0 8px;padding:0}
@@ -288,7 +299,7 @@ function render(){
     <div class="who"><b>${esc(r.s)}</b><span>${esc(r.p)}</span></div>
     <div class="bar" role="img" aria-label="${r.pk.toFixed(1)} pence per kWh"><i style="width:${Math.max(r.pk/max*100,14).toFixed(1)}%"></i><em>${r.pk.toFixed(1)}p</em></div>
     <div class="end"><div class="price"><b>${gbp(r.pr)}</b><span>${gbp(r.per)} per ${UNIT[r.t]}</span></div><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">View deal</a></div>
-    <div class="note">${r.min&&!r.bulk?'<b class="minb">'+gbp(r.min)+' minimum order for delivery</b> · ':''}${esc(r.dl)}${r.n?' · '+esc(r.n):''}</div>
+    <div class="note">${r.min&&!r.bulk?'<b class="minb">£'+r.min+' minimum order for delivery</b> · ':''}${esc(r.dl)}${r.n?' · '+esc(r.n):''}</div>
   </li>`).join(''):'<li class="empty">Nothing matches these filters this week. Try "Any pack" or another fuel type.</li>';
   const un=list.filter(r=>r.pk==null);
   unEl.textContent=un.length?'Not ranked: '+un.map(r=>r.s+' '+r.p.toLowerCase()+' ('+gbp(r.pr)+', volume not stated by the retailer)').join('; ')+'.':'';
