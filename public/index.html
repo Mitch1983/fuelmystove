@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuel My Stove</title>
-<meta name="claude:search" content="A UK price comparison website for log burner and multi-fuel stove fuel. Visitors compare kiln-dried logs, heat logs and smokeless coal by estimated cost per kWh, filter by fuel type and bag size, and click through to retailers. Dark soot-and-ember design with a league table of horizontal bars, plus guides to Ready to Burn and smoke control areas.">
+<meta name="claude:search" content="A UK price comparison website for log burner and multi-fuel stove fuel. Visitors compare kiln-dried logs, heat logs and smokeless coal by estimated cost per kWh, filter by fuel type and bag size, and click through to retailers. Clean white design with green controls and a league table of horizontal bars, plus guides to Ready to Burn and smoke control areas.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday money tool, warm and plain-spoken, trustworthy like a good coal merchant
-   IDEA the coal merchant's painted price board: fuels ranked by heat per penny
-   PICTURE the league table itself, each fuel a glowing ember bar sized by pence per kWh
-   COLOUR soot ground, ash-white panels, ember orange accent, flame yellow for "best"
+/* VOICE everyday money tool, clean and trustworthy like a high-street comparison site
+   IDEA the coal merchant's price board: fuels ranked by heat per penny
+   PICTURE the league table itself, each fuel an ember bar sized by pence per kWh
+   COLOUR white ground, black text, bottle green for controls and links, ember orange for the heat bars
    TYPE Barlow Condensed (signwriting) + Barlow
-   LAYOUT dark band: title, finding, three best-buy figures, then the bar board full width; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#120e0b);--ink:light-dark(#1b1511,#f3ece4);--soft:light-dark(#6b5f55,#b3a698);--panel:light-dark(#ffffff,#1d1713);--line:light-dark(#e4ddd3,#33291f);--soot:#17110d;--ash:#f3ece4;--ember:#ff5a1f;--emberd:light-dark(#c63d0a,#ff7a45);--flame:#ffc23d;--ok:light-dark(#1f7a3d,#6fd08f);--no:light-dark(#a3271b,#ff8a7a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT white header, title, finding, three best-buy figures, then the bar board full width; phone stacks */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#555555;--panel:#f5f5f3;--line:#e2e2e0;--green:#1d6b45;--greend:#14502f;--greent:#e8f2ec;--ember:#f2541b;--emberd:#b8460b;--amber:#f7a21b;--track:#f1efec}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-a{color:var(--emberd)}
+a{color:var(--green)}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -30,13 +29,13 @@ a{color:var(--emberd)}
 <body>
 
 <style>
-.nav{background:var(--soot);color:var(--ash);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid #2c221a}
+.nav{background:#fff;color:var(--ink);padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ash);text-decoration:none;font:700 24px/1 "Barlow Condensed",sans-serif}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 24px/1 "Barlow Condensed",sans-serif}
 .logo svg{width:30px;height:30px}
 .nav nav{display:flex;gap:18px;flex-wrap:wrap}
-.nav nav a{color:#d9cdbf;text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
-.nav nav a:hover{color:var(--flame)}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+.nav nav a:hover{color:var(--green)}
 </style>
 <header class="nav">
   <div class="wrap">
@@ -54,17 +53,17 @@ a{color:var(--emberd)}
 </header>
 
 <style>
-.hero{background:var(--soot);color:var(--ash)}
+.hero{background:#fff;color:var(--ink)}
 .hero h1{font-size:clamp(34px,5vw,52px);max-width:16em}
-.hero .lede{color:#d9cdbf;font-size:17px;max-width:60ch;margin:14px 0 0}
+.hero .lede{color:var(--soft);font-size:17px;max-width:60ch;margin:14px 0 0}
 .best{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin-top:28px}
-.best a{display:block;background:#241b15;border:1px solid #3a2d23;border-radius:10px;padding:16px 18px;color:var(--ash);text-decoration:none}
-.best a:hover{border-color:var(--ember)}
-.best .k{font-size:14px;color:#c9baa9}
-.best .v{font:700 clamp(36px,5vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--flame);margin:6px 0 4px;white-space:nowrap}
-.best .v small{font-size:.45em;color:#c9baa9;font-weight:600;margin-left:4px}
-.best .d{font-size:14px;color:#e8ddd0}
-.stamp{font-size:14px;color:#a8998a;margin-top:16px}
+.best a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.best a:hover{border-color:var(--green)}
+.best .k{font-size:14px;color:var(--soft)}
+.best .v{font:700 clamp(36px,5vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--green);margin:6px 0 4px;white-space:nowrap}
+.best .v small{font-size:.45em;color:var(--soft);font-weight:600;margin-left:4px}
+.best .d{font-size:14px;color:var(--ink)}
+.stamp{font-size:14px;color:var(--soft);margin-top:16px}
 </style>
 <section class="hero band" id="top">
   <div class="wrap">
@@ -76,36 +75,37 @@ a{color:var(--emberd)}
 </section>
 
 <style>
-.board{background:var(--soot);color:var(--ash);padding-top:0}
+.board{background:#fff;color:var(--ink);padding-top:0}
 .controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.tog{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #4a3a2d;background:transparent;color:#e8ddd0;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#1b0c04}
-.seg button:focus-visible,.tog:focus-visible,select:focus-visible,.go:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.seg button,.tog{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #c9c9c6;background:#fff;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button:hover{border-color:var(--green)}
+.seg button:focus-visible,.tog:focus-visible,select:focus-visible,.go:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .tog{display:inline-flex;align-items:center;gap:8px}
-.tog input{width:18px;height:18px;accent-color:var(--ember)}
-.ctl{display:flex;align-items:center;gap:8px;font-size:15px;color:#d9cdbf}
-select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #4a3a2d;background:#241b15;color:var(--ash)}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid #33291f}
-.row{display:grid;grid-template-columns:2.2em minmax(0,15em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #33291f}
-.rank{font:700 22px "Barlow Condensed",sans-serif;color:#8d7d6d;text-align:right}
-.who b{display:block;font-weight:600;font-size:16px;color:var(--ash)}
-.who span{font-size:14px;color:#c9baa9}
-.bar{position:relative;height:30px;background:#241b15;border-radius:4px;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b8320a,var(--ember));border-radius:4px;transform-origin:left;animation:grow .7s ease-out both}
-.row.top .bar i{background:linear-gradient(90deg,var(--ember),var(--flame))}
-.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 18px "Barlow Condensed",sans-serif;font-style:normal;color:#fff;white-space:nowrap;paint-order:stroke;text-shadow:0 1px 2px #000a}
+.tog input{width:18px;height:18px;accent-color:var(--green)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #c9c9c6;background:#fff;color:var(--ink)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:2.2em minmax(0,15em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rank{font:700 22px "Barlow Condensed",sans-serif;color:#8a8a86;text-align:right}
+.who b{display:block;font-weight:600;font-size:16px;color:var(--ink)}
+.who span{font-size:14px;color:var(--soft)}
+.bar{position:relative;height:30px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#d8461a,var(--ember));border-radius:4px;transform-origin:left;animation:grow .7s ease-out both}
+.row.top .bar i{background:linear-gradient(90deg,var(--ember),var(--amber))}
+.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 18px "Barlow Condensed",sans-serif;font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 1px 2px #0008}
 @keyframes grow{from{transform:scaleX(0)}}
 .end{display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:wrap}
 .price{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:15px}
 .price b{display:block;font-size:17px}
-.price span{color:#c9baa9;font-size:13px}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--ash);color:var(--soot);font-weight:600;text-decoration:none;white-space:nowrap}
-.go:hover{background:var(--flame)}
-.note{grid-column:2/-1;font-size:14px;color:#c9baa9}
-.empty{padding:28px 0;color:#d9cdbf}
-.minb{color:var(--flame);font-weight:600}
-.unrated{margin-top:18px;font-size:14px;color:#c9baa9}
+.price span{color:var(--soft);font-size:13px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--greend)}
+.note{grid-column:2/-1;font-size:14px;color:var(--soft)}
+.empty{padding:28px 0;color:var(--soft)}
+.minb{color:var(--emberd);font-weight:600}
+.unrated{margin-top:18px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){.row{grid-template-columns:2em minmax(0,1fr)}.bar,.end,.note{grid-column:2}.end{justify-content:space-between}}
 </style>
 <section class="board band" id="prices" aria-labelledby="ph">
@@ -138,7 +138,7 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-rad
 .how h3,.guides h3{font-size:24px;margin-bottom:6px}
 .how p,.guides p{margin:0 0 10px;max-width:68ch}
 .sum{font:600 17px Barlow,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
-.sum b{color:var(--emberd)}
+.sum b{color:var(--green)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -221,10 +221,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </section>
 
 <style>
-.foot{background:var(--soot);color:#c9baa9;font-size:14px}
+.foot{background:var(--panel);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 .foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:20px}
-.foot b{color:var(--ash);font:700 20px "Barlow Condensed",sans-serif;display:block;margin-bottom:6px}
-.foot a{color:#e8ddd0}
+.foot b{color:var(--ink);font:700 20px "Barlow Condensed",sans-serif;display:block;margin-bottom:6px}
+.foot a{color:var(--green)}
 </style>
 <footer class="foot band">
   <div class="wrap">
