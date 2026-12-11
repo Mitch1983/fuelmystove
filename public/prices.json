@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-11",
  "products": [
   {
    "s": "White Horse Energy",
@@ -355,6 +355,52 @@
    "dl": "Free to most mainland postcodes, kerbside",
    "u": "https://www.housefuel.co.uk/products/kiln-dried-firewood-bulk-bag",
    "bulk": true
+  },
+  {
+   "s": "The Range (sold by Logs Direct)",
+   "p": "Cosyglo smokeless fuel, 20 kg bag",
+   "t": "smokeless",
+   "pr": 22.49,
+   "q": 20,
+   "st": "in",
+   "dl": "Marketplace item; delivery charge shown at checkout",
+   "u": "https://www.therange.co.uk/diy/heating/heating-accessories/smokeless-fuel-coal",
+   "bulk": false
+  },
+  {
+   "s": "The Range (sold by Logs Direct)",
+   "p": "Super Mammoth bag kiln-dried hardwood logs (2 m³)",
+   "t": "logs",
+   "pr": 425,
+   "q": 2,
+   "st": "unk",
+   "dl": "Marketplace item; not deliverable to every postcode",
+   "u": "https://www.therange.co.uk/outdoor-living/fire-pits-chimeneas-and-outdoor-heating/fire-pits/super-mammoth-bag-kiln-dried-hardwood-logs",
+   "n": "Same volume as a 2 m³ loose crate",
+   "bulk": true
+  },
+  {
+   "s": "The Range (sold by Logs Direct)",
+   "p": "Hotmax heat log briquettes, 20 kg",
+   "t": "heat",
+   "pr": 19.99,
+   "q": 20,
+   "st": "unk",
+   "dl": "Marketplace item; delivery charge shown at checkout",
+   "u": "https://www.therange.co.uk/diy/heating/heating-accessories/high-energy-low-emission-fuel-logs-briquettes",
+   "bulk": false
+  },
+  {
+   "s": "The Range",
+   "p": "Fuelsell kiln-dried hardwood log bag (60 L)",
+   "t": "logs",
+   "pr": 23.99,
+   "q": 0.06,
+   "st": "unk",
+   "dl": "Free delivery on eligible orders over £59; click & collect in selected stores",
+   "u": "https://www.therange.co.uk/outdoor-living/fire-pits-chimeneas-and-outdoor-heating/accessories/fuelsell-super-sized-log-bag-60l",
+   "n": "60 L bag, about 18 kg",
+   "bulk": false
   }
  ]
 }
