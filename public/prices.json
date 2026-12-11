@@ -95,12 +95,13 @@
    "s": "Logs Direct",
    "p": "Kiln-dried hardwood dumpy bag",
    "t": "logs",
-   "pr": 135,
-   "q": null,
-   "st": "unk",
-   "dl": "Priced by postcode",
+   "pr": 129,
+   "q": 0.73,
+   "st": "in",
+   "dl": "Delivery priced by postcode (not in price)",
    "u": "https://www.logsdirect.co.uk/kiln-dried-hardwood-logs-dumpy-bag",
-   "bulk": true
+   "bulk": true,
+   "n": "'From' price. Volume estimated from Logs Direct's own figures (about 3 bags to 2.2 m³)"
   },
   {
    "s": "White Horse Energy",
@@ -401,6 +402,74 @@
    "u": "https://www.therange.co.uk/outdoor-living/fire-pits-chimeneas-and-outdoor-heating/accessories/fuelsell-super-sized-log-bag-60l",
    "n": "60 L bag, about 18 kg",
    "bulk": false
+  },
+  {
+   "s": "Logs Direct",
+   "p": "Super Mammoth XXXL bag kiln-dried hardwood logs (about 2.2 m³)",
+   "t": "logs",
+   "pr": 425,
+   "q": 2.2,
+   "st": "in",
+   "dl": "Free UK delivery",
+   "u": "https://www.logsdirect.co.uk/kiln-dried-logs/xxxl-super-bags/super-mammoth-bag-grown-in-britain-kiln-dried-hardwood-logs",
+   "bulk": true
+  },
+  {
+   "s": "Logs Direct",
+   "p": "Cosyglo smokeless fuel, 20 kg bag",
+   "t": "smokeless",
+   "pr": 14,
+   "q": 20,
+   "st": "in",
+   "dl": "Delivery priced by postcode (not in price)",
+   "u": "https://www.logsdirect.co.uk/smokeless-fuels/cosyglo-20kg",
+   "bulk": false
+  },
+  {
+   "s": "Logs Direct",
+   "p": "Cosyglo smokeless fuel, 25 × 20 kg",
+   "t": "smokeless",
+   "pr": 350,
+   "q": 500,
+   "st": "in",
+   "dl": "Free UK delivery",
+   "u": "https://www.logsdirect.co.uk/smokeless-fuels/cosyglo-20kg-1",
+   "bulk": true
+  },
+  {
+   "s": "Logs Direct",
+   "p": "Cosyglo smokeless fuel, 50 × 20 kg",
+   "t": "smokeless",
+   "pr": 675,
+   "q": 1000,
+   "st": "in",
+   "dl": "Free UK delivery",
+   "u": "https://www.logsdirect.co.uk/smokeless-fuels/cosyglo-20kg-2",
+   "bulk": true
+  },
+  {
+   "s": "Logs Direct",
+   "p": "Hotmax heat logs, 20 kg bag",
+   "t": "heat",
+   "pr": 12.5,
+   "q": 20,
+   "st": "in",
+   "dl": "Free UK delivery",
+   "u": "https://www.logsdirect.co.uk/hotmax-heat-logs-20kg",
+   "n": "Multibuy: 25 for £11.40 each, 50 for £8.50 each",
+   "bulk": false
+  },
+  {
+   "s": "Logs Direct",
+   "p": "Hotmax heat logs, 50 × 20 kg (multibuy)",
+   "t": "heat",
+   "pr": 425,
+   "q": 1000,
+   "st": "in",
+   "dl": "Free UK delivery",
+   "u": "https://www.logsdirect.co.uk/hotmax-heat-logs-20kg",
+   "n": "50 bags at £8.50 each",
+   "bulk": true
   }
  ]
 }
