@@ -470,6 +470,66 @@
    "u": "https://www.logsdirect.co.uk/hotmax-heat-logs-20kg",
    "n": "50 bags at £8.50 each",
    "bulk": true
+  },
+  {
+   "s": "QGS Online",
+   "p": "ECO Glow smokeless ovals, 20 kg bag",
+   "t": "smokeless",
+   "pr": 18.99,
+   "q": 20,
+   "st": "in",
+   "dl": "Delivery charge shown at checkout; kerbside drop from tail-lift lorry",
+   "u": "https://www.qualitygardensupplies.co.uk/products/firewood-suppliers-coal/ECO-Glow-Smokeless-Ovals-p868689042",
+   "bulk": false,
+   "n": "Approved for smoke control areas"
+  },
+  {
+   "s": "QGS Online",
+   "p": "ECO Glow smokeless ovals, 25 × 20 kg",
+   "t": "smokeless",
+   "pr": 299.25,
+   "q": 500,
+   "st": "in",
+   "dl": "Delivery charge shown at checkout; kerbside drop from tail-lift lorry",
+   "u": "https://www.qualitygardensupplies.co.uk/products/firewood-suppliers-coal/ECO-Glow-Smokeless-Ovals-p868689042",
+   "bulk": true,
+   "n": "Approved for smoke control areas"
+  },
+  {
+   "s": "QGS Online",
+   "p": "ECO Glow smokeless ovals, 50 × 20 kg",
+   "t": "smokeless",
+   "pr": 499.99,
+   "q": 1000,
+   "st": "in",
+   "dl": "Delivery charge shown at checkout; kerbside drop from tail-lift lorry",
+   "u": "https://www.qualitygardensupplies.co.uk/products/firewood-suppliers-coal/ECO-Glow-Smokeless-Ovals-p868689042",
+   "bulk": true,
+   "n": "Approved for smoke control areas"
+  },
+  {
+   "s": "QGS Online",
+   "p": "Newburn smokeless ovals, 10 × 25 kg",
+   "t": "smokeless",
+   "pr": 221.81,
+   "q": 250,
+   "st": "in",
+   "dl": "Delivery charge shown at checkout; kerbside drop from tail-lift lorry",
+   "u": "https://www.qualitygardensupplies.co.uk/products/firewood-suppliers-coal/Newburn-Smokeless-Ovals-p223708649",
+   "bulk": true,
+   "n": "Approved for smoke control areas"
+  },
+  {
+   "s": "QGS Online",
+   "p": "Newburn smokeless ovals, 40 × 25 kg",
+   "t": "smokeless",
+   "pr": 564.98,
+   "q": 1000,
+   "st": "in",
+   "dl": "Delivery charge shown at checkout; kerbside drop from tail-lift lorry",
+   "u": "https://www.qualitygardensupplies.co.uk/products/firewood-suppliers-coal/Newburn-Smokeless-Ovals-p223708649",
+   "bulk": true,
+   "n": "Approved for smoke control areas"
   }
  ]
 }
